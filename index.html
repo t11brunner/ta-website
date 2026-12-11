@@ -64,6 +64,7 @@
   .row .topic{ flex:1; }
   .row .topic .tt{ font-family:var(--f-head); font-weight:600; font-size:20px; line-height:1.15; letter-spacing:-0.01em; }
   .row .topic .date{ font-family:var(--f-head); font-weight:500; font-size:11px; color:var(--mute); margin-top:5px; letter-spacing:.06em; text-transform:uppercase; }
+  .row .topic .date .room{ color:var(--accent); font-weight:600; }
   .row .act{ display:flex; align-items:center; gap:10px; flex:none; }
 
   /* per-week download buttons */
@@ -347,6 +348,9 @@
        add {k:"unique-key", label:"Name"} to a week's viz[] there and
        set  live:true  once the demo is built. hidden:true keeps an
        entry out of the gallery (parked for a later week).
+     • Special sessions: kind:"…" replaces "Exercise" in the date line,
+       room:"…" shows the room in accent colour, noSlides:true hides
+       the Slides buttons.
      ===================================================================== */
   const YEAR = 2026;
   const WEEKS = [
@@ -383,6 +387,7 @@
     {n:11, t:"Frequency-Domain Specifications",    date:"Nov 27", ex:true,  gaps:true , viz:[]},
     {n:12, t:"Time Delays",                        date:"Dec 4",  ex:true,  gaps:true , viz:[]},
     {n:13, t:"Nonlinearities",                     date:"Dec 11", ex:false, gaps:false, viz:[]},
+    {n:14, t:"Semester Recap Kahoot",              date:"Dec 18", kind:"Kahoot session", room:"CHN G 46", noSlides:true, viz:[]},
   ];
 
   // Additional material page — reference material beyond the weekly slides.
@@ -406,11 +411,11 @@
     const pad=String(w.n).padStart(2,'0');
     r.innerHTML=`
       <div class="num">${pad}</div>
-      <div class="topic"><div class="tt">${w.t}</div><div class="date">Exercise · ${w.date.toUpperCase()}, ${YEAR}</div></div>
-      <div class="act">
+      <div class="topic"><div class="tt">${w.t}</div><div class="date">${w.kind||'Exercise'} · ${w.date.toUpperCase()}, ${YEAR}${w.room?` · <span class="room">Room ${w.room}</span>`:''}</div></div>
+      ${w.noSlides?'':`<div class="act">
         ${dlBtn('Slides', w.ex, 'slides/week-'+pad+'-exercise.pdf', 'CS301-week-'+pad+'-exercise.pdf')}
         ${dlBtn('Slides gaps', w.gaps, 'slides/week-'+pad+'-exercise-gaps.pdf', 'CS301-week-'+pad+'-exercise-gaps.pdf')}
-      </div>`;
+      </div>`}`;
     wl.appendChild(r);
   });
 
